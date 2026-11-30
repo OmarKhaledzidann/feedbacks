@@ -2,7 +2,7 @@
 // Settings: paste your Apps Script web app URL here (see README).
 // While it's empty, the wall shows sample notes and the form doesn't send anything.
 // ---------------------------------------------------------------------------
-const APPS_SCRIPT_URL = '';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSXSDG4oCU-4G2B34WfEiPHfnPIRAs2CRdYdE5-7cW0RlEX1dQf-PiQ1D5r0J_PrEe/exec';
 
 const PROGRAMS = [
   {
