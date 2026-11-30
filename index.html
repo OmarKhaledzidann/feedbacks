@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Feedback from learners of the Playwright course and mentorship sessions." />
+  <title>The Feedback Wall</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 5h22v16l-6 6H5z' fill='%23ffd23f' stroke='%23141414' stroke-width='2.5'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/boot.js"></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/wall.js" defer></script>
+</head>
+<body data-title-key="navWall">
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="siteName"></span></a>
+      <nav>
+        <a href="index.html" aria-current="page" data-i18n="navWall"></a>
+        <a href="feedback.html" data-i18n="navForm"></a>
+      </nav>
+      <div class="tools">
+        <button class="btn btn-small" type="button" data-lang-toggle data-i18n="switchLang"></button>
+        <button class="btn btn-small" type="button" data-theme-toggle data-i18n-label="toggleTheme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container intro">
+      <p class="eyebrow" data-i18n="wallEyebrow"></p>
+      <h1><span data-i18n="wallTitle"></span> <span class="accent" data-i18n="wallTitleAccent"></span></h1>
+      <p class="lede" data-i18n="wallLede"></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="feedback.html" data-i18n="cta"></a>
+        <span class="muted" data-totals></span>
+      </div>
+    </section>
+
+    <section class="container">
+      <p class="notice" data-sample-notice hidden data-i18n="sampleNotice"></p>
+      <div class="toolbar" role="group" data-filter>
+        <span class="muted" data-i18n="filterLabel"></span>
+        <button class="chip" type="button" data-lang-filter="all" aria-pressed="true" data-i18n="filterAll"></button>
+        <button class="chip" type="button" data-lang-filter="ar" aria-pressed="false" lang="ar">عربي</button>
+        <button class="chip" type="button" data-lang-filter="en" aria-pressed="false" lang="en">English</button>
+      </div>
+      <div data-wall>
+        <p class="empty" data-i18n="loading"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer"></div>
+  </footer>
+</body>
+</html>

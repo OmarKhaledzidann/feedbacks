@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Leave feedback on the Playwright course or a mentorship session." />
+  <title>Leave a note · The Feedback Wall</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 5h22v16l-6 6H5z' fill='%23ffd23f' stroke='%23141414' stroke-width='2.5'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/boot.js"></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/form.js" defer></script>
+</head>
+<body data-title-key="navForm">
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-i18n="siteName"></span></a>
+      <nav>
+        <a href="index.html" data-i18n="navWall"></a>
+        <a href="feedback.html" aria-current="page" data-i18n="navForm"></a>
+      </nav>
+      <div class="tools">
+        <button class="btn btn-small" type="button" data-lang-toggle data-i18n="switchLang"></button>
+        <button class="btn btn-small" type="button" data-theme-toggle data-i18n-label="toggleTheme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="formEyebrow"></p>
+      <h1><span class="accent" data-i18n="formTitle"></span></h1>
+      <p class="lede" data-i18n="formLede"></p>
+    </section>
+
+    <form class="card feedback-form" novalidate>
+      <p class="notice" data-demo-notice hidden data-i18n="demoNotice"></p>
+
+      <div class="error-summary" role="alert" data-error-summary hidden>
+        <strong data-i18n="errSummary"></strong>
+        <ul data-error-list></ul>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="program"></legend>
+        <div class="options" data-programs></div>
+      </fieldset>
+
+      <div class="field" data-edition-field>
+        <label for="edition"><span data-i18n="edition"></span> <span class="optional" data-i18n="optional"></span></label>
+        <select id="edition" name="edition"></select>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="rating"></legend>
+        <div class="star-input" data-stars></div>
+        <p class="error" data-error-for="rating" hidden></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="text" data-i18n="text"></label>
+        <p class="hint" data-text-hint></p>
+        <textarea id="text" name="text" rows="6" dir="auto" maxlength="2000" data-i18n-placeholder="textPlaceholder"></textarea>
+        <p class="counter" data-counter>0 / 2000</p>
+        <p class="error" data-error-for="text" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="consent"></legend>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="consent" value="named" checked />
+            <span><strong data-i18n="consentNamed"></strong><small data-i18n="consentNamedHint"></small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="consent" value="anonymous" />
+            <span><strong data-i18n="consentAnonymous"></strong><small data-i18n="consentAnonymousHint"></small></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="consent" value="private" />
+            <span><strong data-i18n="consentPrivate"></strong><small data-i18n="consentPrivateHint"></small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <div class="field">
+          <label for="name"><span data-i18n="name"></span> <span class="optional" data-i18n="optional" data-name-optional hidden></span></label>
+          <input id="name" name="name" type="text" autocomplete="name" dir="auto" maxlength="80" />
+          <p class="error" data-error-for="name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="role"><span data-i18n="role"></span> <span class="optional" data-i18n="optional"></span></label>
+          <input id="role" name="role" type="text" dir="auto" maxlength="120" data-i18n-placeholder="rolePlaceholder" />
+        </div>
+        <div class="field wide">
+          <label for="linkedin"><span data-i18n="linkedin"></span> <span class="optional" data-i18n="optional"></span></label>
+          <input id="linkedin" name="linkedin" type="url" dir="ltr" maxlength="300" placeholder="https://www.linkedin.com/in/…" />
+          <p class="error" data-error-for="linkedin" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="private-box">
+        <legend data-i18n="privateTitle"></legend>
+        <p class="hint" data-i18n="privateHint"></p>
+        <div class="field">
+          <label for="likedMost" data-question="likedMost"></label>
+          <textarea id="likedMost" name="likedMost" rows="3" dir="auto" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="improve" data-question="improve"></label>
+          <textarea id="improve" name="improve" rows="3" dir="auto" maxlength="1500"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="honeypot" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" data-submit data-i18n="submit"></button>
+        <p class="error" role="alert" data-error-for="form" hidden></p>
+      </div>
+    </form>
+
+    <section class="card thanks" data-thanks hidden tabindex="-1">
+      <div class="board" aria-hidden="true">
+        <div class="note" data-thanks-note>
+          <span class="pin"></span>
+          <span class="stars" data-thanks-stars></span>
+          <blockquote dir="auto" data-thanks-text></blockquote>
+        </div>
+      </div>
+      <div>
+        <h2 data-i18n="thanksTitle"></h2>
+        <p data-thanks-public data-i18n="thanksBody"></p>
+        <p data-thanks-private hidden data-i18n="thanksPrivate"></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html" data-i18n="thanksWall"></a>
+          <button class="btn" type="button" data-again data-i18n="thanksAgain"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer"></div>
+  </footer>
+</body>
+</html>
