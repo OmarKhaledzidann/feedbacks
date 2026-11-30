@@ -154,7 +154,7 @@ const STRINGS = {
     consentPrivateHint: 'أنا بس اللي هقراه، ومش هيتنشر خالص.',
     privateTitle: '🔒 بيني وبينك',
     privateHint: 'الإجابات دي مش بتتنشر خالص، بس بتساعدني أتحسّن.',
-    submit: 'علّق رأيي',
+    submit: 'علّق عالحيطة',
     submitting: 'بنعلّقه…',
     demoNotice: 'وضع تجريبي: لسه مفيش رابط Apps Script في assets/common.js، فمفيش حاجة هتتبعت.',
     errSummary: 'فيه كام حاجة محتاجة تتظبط.',
