@@ -1,4 +1,5 @@
 const TEXT_MIN = 20;
+const NAME_MIN = 4;
 
 const form = document.querySelector('.feedback-form');
 const thanks = document.querySelector('[data-thanks]');
@@ -32,14 +33,9 @@ function paintStars(hover) {
   starBox.querySelectorAll('label').forEach((label, i) => label.classList.toggle('on', i < level));
 }
 
-function renderProgram(preferredEdition) {
+function renderProgram() {
   const lang = currentLang();
   const program = currentProgram();
-  const select = field('edition');
-  const keep = preferredEdition ?? select.value;
-  select.replaceChildren(new Option(t('editionNone'), ''), ...program.editions.map((e) => new Option(e[lang], e.id)));
-  if (program.editions.some((e) => e.id === keep)) select.value = keep;
-  form.querySelector('[data-edition-field]').hidden = program.editions.length === 0;
   form.querySelector('[data-question="likedMost"]').textContent = program.questions.likedMost[lang];
   form.querySelector('[data-question="improve"]').textContent = program.questions.improve[lang];
 }
@@ -61,26 +57,51 @@ function updateCounter() {
   form.querySelector('[data-counter]').textContent = `${field('text').value.length} / 2000`;
 }
 
-// Prefill from ?program=…&edition=… so you can share one link per cohort.
+// Prefill from ?program=… so you can share one link per program.
 const params = new URLSearchParams(location.search);
 const preset = form.querySelector(`input[name="program"][value="${CSS.escape(params.get('program') ?? '')}"]`);
 if (preset) preset.checked = true;
-renderProgram(params.get('edition'));
+renderProgram();
 form.querySelector('[data-demo-notice]').hidden = Boolean(APPS_SCRIPT_URL);
 
 form.addEventListener('change', (e) => {
   if (e.target.name === 'program') renderProgram();
   if (e.target.name === 'rating') paintStars();
-  if (e.target.name === 'consent') renderConsent();
+  if (e.target.name === 'consent') {
+    renderConsent();
+    if (field('name').hasAttribute('aria-invalid')) showNameError(!nameIsValid());
+  }
 });
 field('text').addEventListener('input', updateCounter);
 document.addEventListener('langchange', renderLabels);
+
+// A name is required when publishing "with my name"; any name entered must be at least NAME_MIN characters.
+function nameIsValid() {
+  const name = value('name');
+  if (!name && value('consent') !== 'named') return true;
+  return [...name].length >= NAME_MIN;
+}
+
+function showNameError(show) {
+  const p = form.querySelector('[data-error-for="name"]');
+  p.textContent = t('errName');
+  p.hidden = !show;
+  if (show) field('name').setAttribute('aria-invalid', 'true');
+  else field('name').removeAttribute('aria-invalid');
+}
+
+field('name').addEventListener('blur', () => {
+  if (value('name')) showNameError(!nameIsValid());
+});
+field('name').addEventListener('input', () => {
+  if (field('name').hasAttribute('aria-invalid') && nameIsValid()) showNameError(false);
+});
 
 function validate() {
   const errors = [];
   if (!value('rating')) errors.push(['rating', t('errRating')]);
   if (value('text').length < TEXT_MIN) errors.push(['text', t('errText', { n: TEXT_MIN })]);
-  if (value('consent') === 'named' && !value('name')) errors.push(['name', t('errName')]);
+  if (!nameIsValid()) errors.push(['name', t('errName')]);
   if (value('linkedin') && !isLinkedInUrl(value('linkedin'))) errors.push(['linkedin', t('errLinkedin')]);
   return errors;
 }
@@ -139,7 +160,6 @@ form.addEventListener('submit', async (e) => {
   const text = value('text');
   const payload = {
     program: value('program'),
-    edition: value('edition'),
     rating: Number(value('rating')),
     text,
     lang: detectTextLang(text),
@@ -171,10 +191,9 @@ form.addEventListener('submit', async (e) => {
 
 thanks.querySelector('[data-again]').addEventListener('click', () => {
   const program = value('program');
-  const edition = value('edition');
   form.reset();
   form.querySelector(`input[name="program"][value="${program}"]`).checked = true;
-  renderProgram(edition);
+  renderProgram();
   paintStars();
   renderConsent();
   updateCounter();

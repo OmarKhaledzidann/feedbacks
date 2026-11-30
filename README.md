@@ -60,16 +60,16 @@ Each submission is a new row in `Responses`:
 
 ## Sharing the form
 
-Links can preselect the program, the cohort, and the language:
+Links can preselect the program and the language:
 
 ```
-feedback.html?program=playwright&edition=cohort-3
-feedback.html?program=mentorship&edition=mock-interview&lang=ar
+feedback.html?program=playwright
+feedback.html?program=mentorship&lang=ar
 ```
 
 ## Editing programs or text
 
-Everything is in [`assets/common.js`](assets/common.js): `PROGRAMS` holds the tabs, cohorts, and private questions, and `STRINGS` holds the English and Egyptian Arabic text. If you set `ALLOWED_PROGRAMS` in Apps Script, add new program ids there too.
+Everything is in [`assets/common.js`](assets/common.js): `PROGRAMS` holds the tabs and private questions, and `STRINGS` holds the English and Egyptian Arabic text. If you set `ALLOWED_PROGRAMS` in Apps Script, add new program ids there too.
 
 ## Trying it locally
 

@@ -1,10 +1,10 @@
 // Shown only while APPS_SCRIPT_URL is empty, so the page isn't blank before setup.
 const SAMPLE_NOTES = [
-  { id: 's1', timestamp: '2026-11-20', program: 'playwright', edition: 'cohort-3', name: 'Sample Learner', role: 'QA Engineer @ Example Co', linkedin: 'https://www.linkedin.com/in/example', rating: 5, text: 'Sample note: the course took me from manual testing to writing a full Playwright suite with fixtures and CI in a few weeks.', lang: 'en', consent: 'named', featured: true },
-  { id: 's2', timestamp: '2026-11-18', program: 'playwright', edition: 'cohort-3', name: 'متعلّم تجريبي', role: 'Software Tester', rating: 5, text: 'رأي تجريبي: أول مرة أفهم الـ Page Object Model بجد. الشرح كان عملي جداً والتطبيقات قريبة من الشغل الحقيقي.', lang: 'ar', consent: 'named' },
-  { id: 's3', timestamp: '2026-10-02', program: 'playwright', edition: 'cohort-2', rating: 4, text: "Sample note: great pace and very practical. I'd love one more session on API testing.", lang: 'en', consent: 'anonymous' },
-  { id: 's4', timestamp: '2026-11-25', program: 'mentorship', edition: 'career', name: 'متعلّمة تجريبية', role: 'QA Engineer', rating: 5, text: 'رأي تجريبي: الجلسة وضّحتلي خطوات واضحة عشان أنقل لـ SDET في ست شهور. أحسن جلسة حضرتها.', lang: 'ar', consent: 'named', featured: true },
-  { id: 's5', timestamp: '2026-11-10', program: 'mentorship', edition: 'mock-interview', name: 'Sample Mentee', rating: 5, text: 'Sample note: the mock interview felt real and the feedback afterwards was specific and actionable.', lang: 'en', consent: 'named' },
+  { id: 's1', timestamp: '2026-11-20', program: 'playwright', name: 'Sample Learner', role: 'QA Engineer @ Example Co', linkedin: 'https://www.linkedin.com/in/example', rating: 5, text: 'Sample note: the course took me from manual testing to writing a full Playwright suite with fixtures and CI in a few weeks.', lang: 'en', consent: 'named', featured: true },
+  { id: 's2', timestamp: '2026-11-18', program: 'playwright', name: 'متعلّم تجريبي', role: 'Software Tester', rating: 5, text: 'رأي تجريبي: أول مرة أفهم الـ Page Object Model بجد. الشرح كان عملي جداً والتطبيقات قريبة من الشغل الحقيقي.', lang: 'ar', consent: 'named' },
+  { id: 's3', timestamp: '2026-10-02', program: 'playwright', rating: 4, text: "Sample note: great pace and very practical. I'd love one more session on API testing.", lang: 'en', consent: 'anonymous' },
+  { id: 's4', timestamp: '2026-11-25', program: 'mentorship', name: 'متعلّمة تجريبية', role: 'QA Engineer', rating: 5, text: 'رأي تجريبي: الجلسة وضّحتلي خطوات واضحة عشان أنقل لـ SDET في ست شهور. أحسن جلسة حضرتها.', lang: 'ar', consent: 'named', featured: true },
+  { id: 's5', timestamp: '2026-11-10', program: 'mentorship', name: 'Sample Mentee', rating: 5, text: 'Sample note: the mock interview felt real and the feedback afterwards was specific and actionable.', lang: 'en', consent: 'named' },
 ];
 
 const wall = {
@@ -63,7 +63,6 @@ function initials(name) {
 function renderNote(note, program) {
   const lang = currentLang();
   const name = note.name || t('anonymous');
-  const edition = program.editions.find((e) => e.id === note.edition);
   const date = new Date(note.timestamp);
 
   const stars = el('span', { class: 'stars', role: 'img', 'aria-label': t('ratingLabel', { n: note.rating }) });
@@ -91,7 +90,6 @@ function renderNote(note, program) {
     el(
       'p',
       { class: 'meta' },
-      edition ? el('span', { class: 'edition', text: edition[lang] }) : null,
       Number.isNaN(date.valueOf()) ? null : el('time', { text: date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'short', year: 'numeric' }) }),
     ),
   );
@@ -100,12 +98,11 @@ function renderNote(note, program) {
 function renderStats(program, notes) {
   const count = notes.length;
   const avg = count ? notes.reduce((sum, n) => sum + n.rating, 0) / count : 0;
-  const editions = new Set(notes.map((n) => n.edition).filter(Boolean)).size;
   const avgText = count ? formatNumber(avg, 1) : '–';
 
   if (!program.report) {
     const stat = (value, label) => el('div', { class: 'stat' }, el('strong', { text: value }), el('span', { text: label }));
-    return el('div', { class: 'stats' }, stat(formatNumber(count), t('statNotes')), stat(`${avgText} ★`, t('statAverage')), stat(formatNumber(editions), program.editionLabel[currentLang()]));
+    return el('div', { class: 'stats' }, stat(formatNumber(count), t('statNotes')), stat(`${avgText} ★`, t('statAverage')));
   }
 
   const chart = el('div', { class: 'bar-chart', dir: 'ltr', 'aria-hidden': 'true' });
@@ -126,7 +123,6 @@ function renderStats(program, notes) {
       { class: 'pills' },
       el('span', { class: 'pill pill-pass', text: `✓ ${t('reportPassed', { n: formatNumber(count) })}` }),
       el('span', { class: 'pill', text: t('reportAverage', { n: avgText }) }),
-      el('span', { class: 'pill', text: t('reportCohorts', { n: formatNumber(editions) }) }),
     ),
     chart,
   );
