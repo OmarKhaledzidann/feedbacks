@@ -22,7 +22,7 @@ const PROGRAMS = [
     icon: '🧭',
     color: 'blue',
     report: false,
-    name: { en: 'Mentorship Sessions', ar: 'جلسات الـ Mentorship' },
+    name: { en: 'Mentorship Sessions', ar: 'قاعدة الMentorship' },
     tagline: { en: 'One-to-one sessions for your career and growth.', ar: 'جلسات one-to-one لشغلك ومستقبلك.' },
     questions: {
       likedMost: { en: 'What was most helpful in the session?', ar: 'إيه أكتر حاجة فادتك في الجلسة؟' },
