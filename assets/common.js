@@ -62,7 +62,7 @@ const STRINGS = {
     sampleNotice: 'Showing sample notes. Add your Apps Script URL in assets/common.js to show real feedback.',
 
     formEyebrow: 'Your turn',
-    formTitle: 'Leave a note on the wall',
+    formTitle: "Leave a note on Omar Zidan's wall",
     formLede: "Write in Arabic or English, whichever feels natural. Every note is reviewed before it's pinned.",
     program: 'Which program?',
     rating: 'How would you rate it?',
@@ -129,7 +129,7 @@ const STRINGS = {
     sampleNotice: 'دي آراء تجريبية. حط رابط الـ Apps Script في assets/common.js عشان الآراء الحقيقية تظهر.',
 
     formEyebrow: 'دورك',
-    formTitle: 'سيب رأيك على الحيطة',
+    formTitle: 'سيب رأيك على حيطة عمر زيدان',
     formLede: 'اكتب بالعربي أو بالإنجليزي، زي ما تحب. كل رأي بيتراجع قبل ما يتنشر.',
     program: 'أنهي برنامج؟',
     rating: 'تقيمك',
