@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="assets/style.css?v=8" />
-  <script src="assets/boot.js?v=8"></script>
-  <script src="assets/common.js?v=8" defer></script>
-  <script src="assets/form.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=9" />
+  <script src="assets/boot.js?v=9"></script>
+  <script src="assets/common.js?v=9" defer></script>
+  <script src="assets/form.js?v=9" defer></script>
 </head>
 <body data-title-key="navForm">
   <header class="site-header">
@@ -140,5 +140,14 @@
   <footer class="site-footer">
     <div class="container" data-i18n="footer"></div>
   </footer>
+
+  <div class="celebrate" data-celebrate hidden>
+    <div class="celebrate-fx" data-celebrate-fx aria-hidden="true"></div>
+    <div class="celebrate-card" role="dialog" aria-modal="true" aria-labelledby="celebrate-text">
+      <p class="celebrate-face" data-celebrate-face aria-hidden="true"></p>
+      <p class="celebrate-text" id="celebrate-text" data-celebrate-text></p>
+      <button class="btn btn-primary" type="button" data-celebrate-close data-i18n="celebrateClose"></button>
+    </div>
+  </div>
 </body>
 </html>

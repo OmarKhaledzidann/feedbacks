@@ -66,14 +66,75 @@ form.querySelector('[data-demo-notice]').hidden = Boolean(APPS_SCRIPT_URL);
 
 form.addEventListener('change', (e) => {
   if (e.target.name === 'program') renderProgram();
-  if (e.target.name === 'rating') paintStars();
+  if (e.target.name === 'rating') {
+    paintStars();
+    showReaction(Number(value('rating')));
+  }
   if (e.target.name === 'consent') {
     renderConsent();
     if (field('name').hasAttribute('aria-invalid')) showNameError(!nameIsValid());
   }
 });
 field('text').addEventListener('input', updateCounter);
-document.addEventListener('langchange', renderLabels);
+document.addEventListener('langchange', () => {
+  renderLabels();
+  if (!celebrate.hidden && celebrate.dataset.key) celebrate.querySelector('[data-celebrate-text]').textContent = t(celebrate.dataset.key);
+});
+
+const REACTIONS = {
+  5: { tone: 'party', face: '🎉', key: 'shawarma5' },
+  3: { tone: 'mid', face: '🥪', key: 'shawarma3' },
+  1: { tone: 'sad', face: '😢', key: 'shawarma1' },
+};
+
+const celebrate = document.querySelector('[data-celebrate]');
+let celebrateReturn = null;
+
+function fillConfetti(tone) {
+  const fx = celebrate.querySelector('[data-celebrate-fx]');
+  fx.replaceChildren();
+  if (tone === 'sad' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const count = tone === 'party' ? 90 : 28;
+  const colors = ['#ffd23f', '#3b5bfd', '#ff5a7a', '#1f9d55', '#fffdf7'];
+  for (let i = 0; i < count; i++) {
+    fx.append(el('span', {
+      class: 'confetti',
+      style: `--x:${(Math.random() * 100).toFixed(2)}vw;--d:${(Math.random() * 1.6).toFixed(2)}s;--c:${colors[i % colors.length]};--s:${8 + Math.random() * 10}px`,
+    }));
+  }
+}
+
+function showReaction(rating) {
+  const reaction = REACTIONS[rating];
+  if (!reaction) {
+    hideReaction();
+    return;
+  }
+  celebrate.dataset.tone = reaction.tone;
+  celebrate.dataset.key = reaction.key;
+  celebrate.querySelector('[data-celebrate-face]').textContent = reaction.face;
+  celebrate.querySelector('[data-celebrate-text]').textContent = t(reaction.key);
+  fillConfetti(reaction.tone);
+  celebrate.hidden = false;
+  celebrateReturn = document.activeElement;
+  celebrate.querySelector('[data-celebrate-close]').focus();
+}
+
+function hideReaction() {
+  if (celebrate.hidden) return;
+  celebrate.hidden = true;
+  celebrate.querySelector('[data-celebrate-fx]').replaceChildren();
+  delete celebrate.dataset.key;
+  if (celebrateReturn instanceof HTMLElement) celebrateReturn.focus();
+}
+
+celebrate.querySelector('[data-celebrate-close]').addEventListener('click', hideReaction);
+celebrate.addEventListener('click', (e) => {
+  if (e.target === celebrate) hideReaction();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !celebrate.hidden) hideReaction();
+});
 
 // A name is required when publishing "with my name"; any name entered must be at least NAME_MIN characters.
 function nameIsValid() {
@@ -195,6 +256,7 @@ thanks.querySelector('[data-again]').addEventListener('click', () => {
   form.querySelector(`input[name="program"][value="${program}"]`).checked = true;
   renderProgram();
   paintStars();
+  hideReaction();
   renderConsent();
   updateCounter();
   thanks.hidden = true;
