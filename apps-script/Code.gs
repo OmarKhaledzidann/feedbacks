@@ -6,7 +6,7 @@
  *
  * Optional Script Properties (Project Settings > Script Properties):
  *   NOTIFY_EMAIL      where new-submission alerts go. Defaults to the script owner.
- *   ALLOWED_PROGRAMS  comma-separated program ids, e.g. "playwright,mentorship".
+ *   ALLOWED_PROGRAMS  comma-separated program ids, e.g. "playwright,mentorship,youtube".
  *
  * Run `setup` once from the editor to create the header row and checkboxes.
  */

@@ -20,6 +20,7 @@
   --note-blue: #bfd5ff;
   --note-pink: #ffc4d6;
   --note-green: #c4f0c8;
+  --note-red: #ffb4b4;
 
   --border: 2.5px solid var(--line);
   --radius: 6px;
@@ -41,6 +42,7 @@
   --note-blue: #9fb9ea;
   --note-pink: #e8a9bd;
   --note-green: #a6d8ab;
+  --note-red: #e7a3a3;
   color-scheme: dark;
 }
 
@@ -501,6 +503,7 @@ h1 {
 
 .note-blue { --note-bg: var(--note-blue); }
 .note-pink { --note-bg: var(--note-pink); }
+.note-red { --note-bg: var(--note-red); }
 .note-green { --note-bg: var(--note-green); }
 
 @media (min-width: 761px) {
@@ -782,6 +785,7 @@ textarea:focus {
 .option-yellow:has(input:checked) { color: #141414; background: var(--note-yellow); }
 .option-blue:has(input:checked) { color: #141414; background: var(--note-blue); }
 .option-pink:has(input:checked) { color: #141414; background: var(--note-pink); }
+.option-red:has(input:checked) { color: #141414; background: var(--note-red); }
 .option-green:has(input:checked) { color: #141414; background: var(--note-green); }
 
 .option:has(input:focus-visible) {

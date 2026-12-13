@@ -2,7 +2,7 @@
 
 Two plain HTML pages hosted on GitHub Pages, with no build step:
 
-- `index.html`: the feedback wall, with one tab per program (Playwright course, mentorship sessions).
+- `index.html`: the feedback wall, with one tab per program (Playwright course, mentorship sessions, YouTube videos).
 - `feedback.html`: the feedback form.
 
 Notes are saved in a Google Sheet through a small Apps Script. When you tick **approved** in the Sheet, the note shows up on the wall the next time someone opens it.
@@ -65,6 +65,7 @@ Links can preselect the program and the language:
 ```
 feedback.html?program=playwright
 feedback.html?program=mentorship&lang=ar
+feedback.html?program=youtube
 ```
 
 ## Editing programs or text

@@ -29,6 +29,18 @@ const PROGRAMS = [
       improve: { en: 'What could make the next session better?', ar: 'إيه اللي ممكن يخلّي الجلسة الجاية أحسن؟' },
     },
   },
+  {
+    id: 'youtube',
+    icon: '▶️',
+    color: 'red',
+    report: false,
+    name: { en: 'Youtube Videos', ar: 'فيديوهات اليوتيوب' },
+    tagline: { en: 'What the videos helped you with.', ar: 'الفيديوهات ساعدتك في إيه.' },
+    questions: {
+      likedMost: { en: 'What did you like most about the video?', ar: 'إيه أكتر حاجة عجبتك في الفيديو؟' },
+      improve: { en: 'What should the next video do better?', ar: 'إيه اللي يخلّي الفيديو الجاي أحسن؟' },
+    },
+  },
 ];
 
 const STRINGS = {
@@ -43,7 +55,7 @@ const STRINGS = {
     wallEyebrow: 'Feedback, pinned by hand',
     wallTitle: 'Notes from the people',
     wallTitleAccent: "I've learned with",
-    wallLede: 'Honest words from learners of the Playwright course and mentorship sessions, in Arabic and English.',
+    wallLede: 'Honest words from learners of the Playwright course, mentorship sessions, and YouTube videos, in Arabic and English.',
     cta: 'Leave your note',
     totals: '{count} notes so far',
     filterLabel: 'Language:',
@@ -114,7 +126,7 @@ const STRINGS = {
     wallEyebrow: 'آراء حقيقية، متعلّقة بإيدي',
     wallTitle: 'كلام الناس',
     wallTitleAccent: 'اللي اتعلّموا معايا',
-    wallLede: 'آراء بجد من اللي حضروا كورس Playwright وجلسات الـ Mentorship، بالعربي والإنجليزي.',
+    wallLede: 'آراء بجد من اللي حضروا كورس Playwright وقاعدة الMentorship وفيديوهات اليوتيوب، بالعربي والإنجليزي.',
     cta: 'اكتب رأيك',
     totals: '{count} رأي لحد دلوقتي',
     filterLabel: 'اللغة:',
