@@ -102,7 +102,7 @@ function validate() {
   if (!value('rating')) errors.push(['rating', t('errRating')]);
   if (value('text').length < TEXT_MIN) errors.push(['text', t('errText', { n: TEXT_MIN })]);
   if (!nameIsValid()) errors.push(['name', t('errName')]);
-  if (value('linkedin') && !isLinkedInUrl(value('linkedin'))) errors.push(['linkedin', t('errLinkedin')]);
+  if (!isLinkedInUrl(value('linkedin'))) errors.push(['linkedin', t('errLinkedin')]);
   return errors;
 }
 

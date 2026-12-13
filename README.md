@@ -54,7 +54,7 @@ Each submission is a new row in `Responses`:
 
 - Tick **approved** to show it on the wall.
 - Tick **featured** to pin it to the top (bigger, with a red pin).
-- **private** notes never show up, even if approved. **anonymous** notes show without name, role, or LinkedIn.
+- **private** notes never show up, even if approved. Older **anonymous** notes still show without name, role, or LinkedIn.
 - `likedMost` and `improve` are private answers, and the wall never receives them.
 - You can fix typos in the `text` cell before approving.
 

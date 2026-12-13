@@ -109,7 +109,7 @@ function validate_(body, allowedPrograms) {
   if (consent === 'named' && !name) return { error: 'name' };
 
   var linkedin = clean_(body.linkedin, LIMITS.linkedin);
-  if (linkedin && !/^https:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(linkedin)) linkedin = '';
+  if (!/^https:\/\/([a-z0-9-]+\.)*linkedin\.com\//i.test(linkedin)) return { error: 'linkedin' };
 
   var edition = clean_(body.edition, 60);
   if (edition && !/^[a-z0-9-]+$/.test(edition)) edition = '';
